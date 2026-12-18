@@ -233,6 +233,7 @@ immortalwrt-<版本号>-<时间戳>-zte-zx279133-star_sg350h-initramfs.itb
 - **ZTE 光猫（机型默认）**：`luci-app-zte-pon`、`luci-app-zte-sqm`、`npu-qos`、`sqm-npu-policy`（NPU 硬件整形，Smart SQM v4，含 USB WAN 自动选择与热插拔）、`zte-pon-tools`、`zte-core`
 - **ZTE 专用功能**：`luci-app-zte-iptv` + `zte-iptv-omcproxy` + `zte-iptv-msd`（IPTV）、`luci-app-zte-mesh`（EasyMesh 管理，配合上游 `zte-meshd`）
 - **代理 / 网关**：`luci-app-prism`（轻量透明代理与 NPU TUN 控制器）、`luci-app-lumen`（纯 C 轻量网关）、EasyTier（`easytier` + `luci-app-easytier`，来自额外 feed）
+- **端口映射**：`natmap` + `luci-app-natmap`（全锥型 NAT 下的 TCP/UDP 端口映射，来自上游 packages/luci feed）
 - **工具**：`luci-app-ttyd`（Web 终端）
 - **主题**：Maofan（`luci-theme-maofan` + `luci-app-maofan` + `maofan-data` + `maofan-stun`，默认主题）、Vantage（`luci-theme-vantage` + `luci-app-vantage`）、Carbon（`luci-theme-carbon`，毛玻璃风格，仅编入可选，保持 Maofan 为默认主题）
 - **默认主题保护**：Carbon 自带脚本首次启动会把自身设为默认主题，本仓库用 `files/etc/uci-defaults/30_luci-theme-carbon` 同名覆盖为只注册主题，不修改 `luci.main.mediaurlbase`
