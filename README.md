@@ -235,8 +235,8 @@ immortalwrt-<版本号>-<时间戳>-zte-zx279133-star_sg350h-initramfs.itb
 - **代理 / 网关**：`luci-app-prism`（轻量透明代理与 NPU TUN 控制器）、`luci-app-lumen`（纯 C 轻量网关）、EasyTier（`easytier` + `luci-app-easytier`，来自额外 feed）
 - **端口映射**：`natmap` + `luci-app-natmap`（全锥型 NAT 下的 TCP/UDP 端口映射，来自上游 packages/luci feed）
 - **工具**：`luci-app-ttyd`（Web 终端）
-- **主题**：仅保留 Design（`luci-theme-design`）、Bootstrap（`luci-theme-bootstrap`）、Vantage（`luci-theme-vantage` + `luci-app-vantage`）、Maofan（`luci-theme-maofan` + `luci-app-maofan` + `maofan-data` + `maofan-stun`，默认主题）、Carbon（`luci-theme-carbon`，毛玻璃风格，仅编入可选，保持 Maofan 为默认主题），其他主题已显式禁用
-- **默认主题保护**：Carbon 自带脚本首次启动会把自身设为默认主题，本仓库用 `files/etc/uci-defaults/30_luci-theme-carbon` 同名覆盖为只注册主题，不修改 `luci.main.mediaurlbase`
+- **主题**：仅保留 Design（`luci-theme-design`）、Bootstrap（`luci-theme-bootstrap`）、Vantage（`luci-theme-vantage` + `luci-app-vantage`）、Maofan（`luci-theme-maofan` + `luci-app-maofan` + `maofan-data` + `maofan-stun`）、Carbon（`luci-theme-carbon`，毛玻璃风格）、Lusion（`luci-theme-lusion`，毛玻璃风格，默认主题）；其他主题已显式禁用
+- **默认主题**：`files/etc/config/luci` 与 `files/etc/uci-defaults/85_luci-theme-lusion` 将 `/luci-static/lusion` 设为默认主题；Carbon 自带脚本首次启动会把自身设为默认主题，本仓库用 `files/etc/uci-defaults/30_luci-theme-carbon` 同名覆盖为只注册主题，不修改 `luci.main.mediaurlbase`
 - **中文界面**：`CONFIG_LUCI_LANG_zh_Hans=y`，已启用包的中文翻译自动编入；`files/etc/config/luci` 中 `lang` 为 `auto`，按浏览器语言自动选择
 
 完整清单在每次 Release 的 `packages-<机型>.txt` 附件里，可逐项核对。`plugins.conf` 中仍保留 ZeroTier、Lucky、FlowProxy、LXC、Docker、fwupdate、dae 等注释项，需要时取消注释并在 `packages.extra.conf` / `feeds.extra.conf` 补齐来源即可。
@@ -278,6 +278,7 @@ immortalwrt-<版本号>-<时间戳>-zte-zx279133-star_sg350h-initramfs.itb
 - 主题：[luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage)
 - 主题：[luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan)
 - 主题：[luci-theme-carbon](https://github.com/mrjoechen/luci-theme-carbon)
+- 主题：[luci-theme-lusion](https://github.com/cheneylaw/luci-theme-lusion)
 
 各组件版权归原作者所有，遵循各自的许可证。
 

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lusion 主题本地覆盖：注册主题、初始化配置并设为默认主题。
+
+if ! uci -q get luci.themes.Lusion >/dev/null 2>&1; then
+	uci set luci.themes.Lusion=/luci-static/lusion
+fi
+
+if [ "$(uci -q get luci.main.mediaurlbase)" != "/luci-static/lusion" ]; then
+	uci set luci.main.mediaurlbase=/luci-static/lusion
+fi
+
+uci commit luci
+
+[ -d /etc/lusion ] || mkdir -p /etc/lusion
+[ -f /etc/config/lusion ] || touch /etc/config/lusion
+
+rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache 2>/dev/null
+exit 0
